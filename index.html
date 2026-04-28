@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Аудит — onkoclinic.com vs tomo.kz</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f3; color: #1a1a18; line-height: 1.6; }
+  .page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #888; margin-bottom: 2rem; }
+  .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: #888; margin: 2rem 0 .75rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 14px; }
+  .card { background: #fff; border: 1px solid #e8e8e5; border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .metric-card { background: #f5f5f3; border-radius: 8px; padding: .875rem 1rem; }
+  .metric-label { font-size: 11px; color: #888; margin-bottom: 3px; }
+  .metric-val { font-size: 21px; font-weight: 600; color: #1a1a18; line-height: 1.1; }
+  .metric-sub { font-size: 11px; color: #aaa; margin-top: 2px; }
+  .site-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px; }
+  .badge-blue { background: #deeefb; color: #1560a3; }
+  .badge-green { background: #dff0d4; color: #2e6b10; }
+  .badge-gray { background: #eeecea; color: #555; }
+  .site-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .site-desc { font-size: 12px; color: #888; }
+  .issue { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0eeeb; font-size: 13px; line-height: 1.5; }
+  .issue:last-child { border-bottom: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-red { background: #e04848; }
+  .dot-amber { background: #e8981a; }
+  .dot-green { background: #52952c; }
+  .issue-title { font-weight: 500; color: #1a1a18; }
+  .issue-desc { font-size: 12px; color: #888; }
+
+  /* Compare table */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table thead th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #888; padding: 8px 12px; text-align: left; border-bottom: 1px solid #e8e8e5; }
+  .compare-table tbody tr { border-bottom: 1px solid #f0eeeb; }
+  .compare-table tbody tr:last-child { border-bottom: none; }
+  .compare-table td { padding: 7px 12px; vertical-align: middle; }
+  .compare-table .factor { color: #888; font-size: 12px; }
+  .win { color: #2e6b10; font-weight: 500; }
+  .lose { color: #c03030; }
+  .neutral { color: #888; }
+  .vs-label { text-align: center; color: #ccc; font-size: 11px; }
+
+  /* Recommendations */
+  .reco { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0eeeb; font-size: 13px; line-height: 1.55; }
+  .reco:last-child { border-bottom: none; }
+  .reco-num { font-size: 12px; font-weight: 600; color: #bbb; width: 20px; flex-shrink: 0; padding-top: 2px; }
+
+  /* Verdict */
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .verdict-side h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .verdict-side p { font-size: 13px; color: #666; line-height: 1.6; }
+  .verdict-note { font-size: 12px; color: #888; margin-top: 8px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 5px; }
+  .tag-red { background: #fce8e8; color: #a02020; }
+  .tag-amber { background: #fdf0d8; color: #8b5000; }
+  .tag-green { background: #dff0d4; color: #2e6b10; }
+
+  /* Header strip */
+  .header-strip { background: #fff; border-bottom: 1px solid #e8e8e5; padding: .75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+  .header-strip .logo { font-size: 13px; font-weight: 600; color: #1a1a18; }
+  .header-strip .date { font-size: 12px; color: #aaa; }
+
+  /* Score bar */
+  .score-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .score-label { font-size: 11px; color: #888; width: 90px; flex-shrink: 0; }
+  .score-bar-bg { flex: 1; height: 6px; background: #f0eeeb; border-radius: 3px; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 3px; }
+  .score-val { font-size: 12px; font-weight: 500; width: 30px; text-align: right; flex-shrink: 0; }
+
+  @media (max-width: 640px) {
+    .grid2, .verdict-grid { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-strip">
+  <span class="logo">SEO Аудит — апрель 2026</span>
+  <span class="date">onkoclinic.com &nbsp;vs&nbsp; tomo.kz</span>
+</div>
+
+<div class="page">
+
+  <h1>SEO-аудит онкологических сайтов</h1>
+  <p class="subtitle">Технический анализ · апрель 2026 · на основе crawl данных, robots.txt, sitemap.xml и on-page факторов</p>
+
+  <!-- Site overview cards -->
+  <div class="section-title">Обзор сайтов</div>
+  <div class="grid2">
+
+    <div class="card">
+      <div class="site-header">
+        <span class="badge badge-blue">onkoclinic.com</span>
+        <span class="badge badge-gray">Tilda</span>
+        <span class="badge badge-gray">RU + EN</span>
+      </div>
+      <div class="site-title">Международный онкологический центр томотерапии «ÚМІТ»</div>
+      <div class="site-desc">Томотерапия и Check-up диагностика в Казахстане</div>
+      <div class="grid4">
+        <div class="metric-card">
+          <div class="metric-label">Страниц в sitemap</div>
+          <div class="metric-val" style="color:#c03030">4</div>
+          <div class="metric-sub">очень мало</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Внутр. ссылок</div>
+          <div class="metric-val" style="color:#c03030">3</div>
+          <div class="metric-sub">на главной</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Изображений</div>
+          <div class="metric-val">123</div>
+          <div class="metric-sub" style="color:#c03030">118 без alt</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Schema.org</div>
+          <div class="metric-val" style="color:#c03030">0</div>
+          <div class="metric-sub">не найдена</div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="score-row">
+          <span class="score-label">On-page SEO</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:22%;background:#e04848"></div></div>
+          <span class="score-val" style="color:#c03030">22%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Контент</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:10%;background:#e04848"></div></div>
+          <span class="score-val" style="color:#c03030">10%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Структура</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:30%;background:#e8981a"></div></div>
+          <span class="score-val" style="color:#8b5000">30%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="site-header">
+        <span class="badge badge-green">tomo.kz</span>
+        <span class="badge badge-gray">Bitrix</span>
+        <span class="badge badge-gray">RU</span>
+      </div>
+      <div class="site-title">Онкологический центр томотерапии "UMIT" в Астане</div>
+      <div class="site-desc">Центр онкологии и томотерапии, лечение рака, профилактика онкозаболеваний</div>
+      <div class="grid4">
+        <div class="metric-card">
+          <div class="metric-label">Страниц (XML)</div>
+          <div class="metric-val" style="color:#2e6b10">115+</div>
+          <div class="metric-sub">новости + врачи</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Внутр. ссылок</div>
+          <div class="metric-val" style="color:#2e6b10">100+</div>
+          <div class="metric-sub">на главной</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Изображений</div>
+          <div class="metric-val">75</div>
+          <div class="metric-sub" style="color:#c03030">74 без alt</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Schema.org</div>
+          <div class="metric-val" style="color:#8b5000">частично</div>
+          <div class="metric-sub">на подстраницах</div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="score-row">
+          <span class="score-label">On-page SEO</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:52%;background:#52952c"></div></div>
+          <span class="score-val" style="color:#2e6b10">52%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Контент</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:65%;background:#52952c"></div></div>
+          <span class="score-val" style="color:#2e6b10">65%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Структура</span>
+          <div class="score-bar-bg"><div class="score-bar" style="width:60%;background:#52952c"></div></div>
+          <span class="score-val" style="color:#2e6b10">60%</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Comparison table -->
+  <div class="section-title">Сравнение on-page факторов</div>
+  <div class="card">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:180px">Фактор</th>
+          <th style="text-align:center">onkoclinic.com</th>
+          <th class="vs-label" style="width:30px"></th>
+          <th style="text-align:center">tomo.kz</th>
+        </tr>
+      </thead>
+      <tbody id="compare-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Issues -->
+  <div class="section-title">Критические проблемы</div>
+  <div class="grid2">
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+        onkoclinic.com <span class="tag tag-red">SEO: слабый</span>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">H1 тег слит в одну строку</div>
+          <div class="issue-desc">«ТомотерапияCheck-up и диагностика» — слова не разделены пробелом, ошибка верстки Tilda</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">Только 4 страницы в sitemap</div>
+          <div class="issue-desc">Нет страниц услуг, врачей, блога, цен — Google не может индексировать контент</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">118 из 123 изображений без alt (96%)</div>
+          <div class="issue-desc">Критично для SEO и доступности. Google Images не индексирует эти фото</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">Нет структурированных данных Schema.org</div>
+          <div class="issue-desc">Ни на одной странице нет разметки — нет шанса на rich snippets в SERP</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Meta description очень короткая — 54 символа</div>
+          <div class="issue-desc">Рекомендуется 120–160 символов с ключевыми словами</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Только 3 внутренних ссылки на главной</div>
+          <div class="issue-desc">Навигация не передаёт ссылочный вес, Google не понимает структуру сайта</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Нет Sitemap в robots.txt</div>
+          <div class="issue-desc">Строка «Sitemap: https://onkoclinic.com/sitemap.xml» отсутствует в robots.txt</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Нет canonical тегов</div>
+          <div class="issue-desc">Без canonical возможны проблемы с дублированием страниц (http/https, www/non-www)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+        tomo.kz <span class="tag tag-amber">SEO: средний</span>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">H1 отсутствует на главной странице</div>
+          <div class="issue-desc">Нет тега H1 — один из важнейших on-page факторов для SEO</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">74 из 75 изображений без alt (99%)</div>
+          <div class="issue-desc">Почти полное отсутствие alt-атрибутов на главной странице</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-red"></span>
+        <div>
+          <div class="issue-title">Meta description = «Description» на страницах</div>
+          <div class="issue-desc">/services/ и /about/ содержат буквальный placeholder вместо описания</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Schema.org только на подстраницах</div>
+          <div class="issue-desc">Главная страница не имеет разметки MedicalOrganization/Organization</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Sitemap-index без указания в robots.txt</div>
+          <div class="issue-desc">4 суб-карты не указаны явно в robots.txt для ускоренной обработки</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-amber"></span>
+        <div>
+          <div class="issue-title">Нет H2 на большинстве страниц</div>
+          <div class="issue-desc">Страницы услуг и «о нас» не используют подзаголовки второго уровня</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-green"></span>
+        <div>
+          <div class="issue-title">Canonical теги расставлены корректно</div>
+          <div class="issue-desc">На всех проверенных страницах canonical href присутствует и правильный</div>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="dot dot-green"></span>
+        <div>
+          <div class="issue-title">Богатая структура контента</div>
+          <div class="issue-desc">70 новостных статей + 45 страниц врачей — отличная база для SEO-роста</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recommendations -->
+  <div class="section-title">Приоритетные рекомендации для onkoclinic.com</div>
+  <div class="card">
+    <div class="reco"><span class="reco-num">1</span><span><strong>Расширить контент сайта.</strong> Создать страницы для каждой услуги (томотерапия, check-up, КТ, МРТ, ПЭТ-КТ), добавить раздел врачей, цены, FAQ — минимум 15–20 страниц для нормальной индексации в Google.</span></div>
+    <div class="reco"><span class="reco-num">2</span><span><strong>Исправить H1 тег.</strong> Разделить «ТомотерапияCheck-up» — поставить H1 с ключевым словом, например: «Томотерапия в Казахстане — Центр «ÚМІТ» в Астане».</span></div>
+    <div class="reco"><span class="reco-num">3</span><span><strong>Добавить alt-тексты для 118 изображений.</strong> Описательный alt к каждой фотографии — это и SEO-сигнал, и индексация в Google Images, и доступность для людей с ограниченными возможностями.</span></div>
+    <div class="reco"><span class="reco-num">4</span><span><strong>Добавить Schema.org разметку.</strong> Как минимум: MedicalOrganization на главной, MedicalProcedure для услуг, Physician для врачей — это даёт rich snippets и повышает доверие в SERP.</span></div>
+    <div class="reco"><span class="reco-num">5</span><span><strong>Расширить meta descriptions</strong> до 120–160 символов с ключевыми словами: «томотерапия», «онкологический центр Казахстан», «лечение рака Астана», «томотерапия цена».</span></div>
+    <div class="reco"><span class="reco-num">6</span><span><strong>Завести блог / раздел новостей.</strong> tomo.kz имеет 70 новостных страниц — это значительный органический трафик по информационным запросам. onkoclinic.com не имеет ни одной подобной страницы.</span></div>
+    <div class="reco"><span class="reco-num">7</span><span><strong>Обновить robots.txt:</strong> добавить строку <code style="background:#f5f5f3;padding:1px 5px;border-radius:3px;font-size:12px">Sitemap: https://onkoclinic.com/sitemap.xml</code> в конец файла.</span></div>
+    <div class="reco"><span class="reco-num">8</span><span><strong>Добавить canonical теги</strong> на все страницы сайта для предотвращения дублирования контента при различных вариантах URL.</span></div>
+  </div>
+
+  <!-- Verdict -->
+  <div class="section-title">Итоговый вердикт</div>
+  <div class="card">
+    <div class="verdict-grid">
+      <div class="verdict-side">
+        <h3>onkoclinic.com <span class="tag tag-red">SEO: слабый</span></h3>
+        <p>Сайт построен на Tilda с фокусом на дизайн, а не на SEO. Минимум контента (4 страницы), критические технические ошибки (H1, alt, schema, canonical), полное отсутствие контентной стратегии. Google не может понять о чём сайт и для кого он — нет ни структуры, ни текстового наполнения для ранжирования по ключевым запросам.</p>
+        <p class="verdict-note">Потенциал роста: <strong style="color:#2e6b10">высокий</strong> — при исправлении ошибок и расширении контента</p>
+      </div>
+      <div class="verdict-side">
+        <h3>tomo.kz <span class="tag tag-amber">SEO: средний</span></h3>
+        <p>Значительно лучше по структуре: 115+ страниц, ключевые слова в meta, canonical теги, разделы новостей и врачей. Bitrix как платформа даёт больше SEO-возможностей. Однако страдает от отсутствия H1 на главной, placeholder meta descriptions и недостаточной оптимизации изображений.</p>
+        <p class="verdict-note">Преимущество над конкурентом: <strong>по объёму контента и технической структуре</strong></p>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid #f0eeeb;font-size:12px;color:#aaa">
+      ⚠️ Данный аудит основан на техническом анализе (crawl, robots.txt, sitemap, on-page). Данные Domain Rating, бэклинки и органические позиции требуют платного доступа к Ahrefs API (от $449/мес, Advanced план).
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<script>
+const rows = [
+  {label:'Title тег', a:'✓ есть, корректный', b:'✓ есть, корректный', aw:null},
+  {label:'Meta description', a:'54 символа (мало)', b:'~160 символов', aw:false},
+  {label:'Meta keywords', a:'— отсутствует', b:'✓ 8 ключевых слов', aw:false},
+  {label:'H1 на главной', a:'⚠ слова слиты', b:'✗ полностью отсутствует', aw:null},
+  {label:'H2 заголовки', a:'1 пустой H2', b:'0 H2 на странице', aw:null},
+  {label:'Canonical теги', a:'✗ отсутствуют', b:'✓ проставлены', aw:false},
+  {label:'Schema.org', a:'✗ нет нигде', b:'частично (подстраницы)', aw:false},
+  {label:'Страниц в sitemap', a:'4', b:'115+', aw:false},
+  {label:'Разделы врачей', a:'✗ нет', b:'✓ 45 страниц', aw:false},
+  {label:'Новости / блог', a:'✗ нет', b:'✓ 70 статей', aw:false},
+  {label:'Изображений без alt', a:'118/123 (96%)', b:'74/75 (99%)', aw:null},
+  {label:'Внутр. ссылки (гл.)', a:'3', b:'100+', aw:false},
+  {label:'Robots.txt', a:'✓ есть (Tilda)', b:'✓ есть (Bitrix)', aw:null},
+  {label:'Язык', a:'RU + EN версия', b:'только RU', aw:true},
+  {label:'Платформа', a:'Tilda', b:'Bitrix', aw:null},
+];
+
+const tbody = document.getElementById('compare-tbody');
+rows.forEach(r => {
+  const tr = document.createElement('tr');
+  const ac = r.aw === true ? 'win' : r.aw === false ? 'lose' : 'neutral';
+  const bc = r.aw === false ? 'win' : r.aw === true ? 'lose' : 'neutral';
+  tr.innerHTML = `
+    <td class="factor">${r.label}</td>
+    <td class="${ac}" style="text-align:center">${r.a}</td>
+    <td class="vs-label">vs</td>
+    <td class="${bc}" style="text-align:center">${r.b}</td>
+  `;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
